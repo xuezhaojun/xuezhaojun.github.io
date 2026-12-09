@@ -1,0 +1,19 @@
+- id: collection_prev
+  translation: "上一章"
+
+- id: collection_next
+  translation: "下一章"
+
+- id: pinned
+  translation: "置顶"
+
+- id: collections_title
+  translation: "合集"
+
+- id: tags_title
+  translation: "标签"
+
+- id: collection_count
+  translation:
+    one: "{{ .Count }} 篇"
+    other: "{{ .Count }} 篇"

@@ -4,9 +4,6 @@ date: 2026-07-07
 draft: false
 tags: ["k8s", "ai-agent"]
 summary: "kubeopencode 到了 100 个 star，但我决定按下暂停。"
-ShowToc: true
-TocOpen: true
-ShowReadingTime: true
 ---
 
 [kubeopencode](https://github.com/kubeopencode/kubeopencode) 到了 100 个 star，但我决定对它按下暂停了。

@@ -6,6 +6,8 @@ summary: "Red Hat 项目经历详述"
 ShowToc: false
 draft: false
 hideMeta: true
+hiddenInRss: true
+searchHidden: true
 ---
 
 

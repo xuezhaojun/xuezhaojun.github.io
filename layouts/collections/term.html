@@ -16,47 +16,25 @@
 </div>
 {{- end }}
 
-{{/* Single collection page (e.g. /collections/go-concurrency/): show chapters as a book TOC.
-
-     Pinned chapters (frontmatter `pinned: true`) are rendered first, in
-     weight order, followed by the remaining chapters in weight order. */}}
+{{/* Chapters use the same order as the prev/next links on each post. */}}
 <div class="collection-toc">
-  {{- $pinned := where .Pages "Params.pinned" true }}
-  {{- $pinned = $pinned.ByWeight }}
-  {{- $rest := where .Pages "Params.pinned" "!=" true }}
-  {{- $rest = $rest.ByWeight }}
-
-  {{- range $pinned }}
-  <div class="collection-chapter collection-chapter--pinned">
-    <a href="{{ .Permalink }}" class="collection-chapter-link">
-      <span class="collection-chapter-number">{{ .Weight }}.</span>
+  {{- $pages := partial "collection-pages.html" . }}
+  {{- range $i, $page := $pages }}
+  <div class="collection-chapter{{ if $page.Params.pinned }} collection-chapter--pinned{{ end }}">
+    <a href="{{ $page.Permalink }}" class="collection-chapter-link">
+      <span class="collection-chapter-number">{{ add $i 1 }}.</span>
       <div class="collection-chapter-info">
         <h3 class="collection-chapter-title">
-          {{- .Title -}}
-          <span class="collection-chapter-pin" title="置顶">置顶</span>
+          {{- $page.Title -}}
+          {{- if $page.Params.pinned }}
+          <span class="collection-chapter-pin" title="{{ i18n "pinned" }}">{{ i18n "pinned" }}</span>
+          {{- end }}
         </h3>
-        {{- if .Summary }}
-        <p class="collection-chapter-summary">{{ .Summary | plainify | truncate 120 }}</p>
+        {{- if $page.Summary }}
+        <p class="collection-chapter-summary">{{ $page.Summary | plainify | truncate 120 }}</p>
         {{- end }}
         <div class="collection-chapter-meta">
-          {{- partial "post_meta.html" . -}}
-        </div>
-      </div>
-    </a>
-  </div>
-  {{- end }}
-
-  {{- range $rest }}
-  <div class="collection-chapter">
-    <a href="{{ .Permalink }}" class="collection-chapter-link">
-      <span class="collection-chapter-number">{{ .Weight }}.</span>
-      <div class="collection-chapter-info">
-        <h3 class="collection-chapter-title">{{ .Title }}</h3>
-        {{- if .Summary }}
-        <p class="collection-chapter-summary">{{ .Summary | plainify | truncate 120 }}</p>
-        {{- end }}
-        <div class="collection-chapter-meta">
-          {{- partial "post_meta.html" . -}}
+          {{- partial "post_meta.html" $page -}}
         </div>
       </div>
     </a>

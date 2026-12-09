@@ -1,7 +1,7 @@
 {{- define "main" }}
 
 <header class="page-header">
-  <h1>{{ .Title }}</h1>
+  <h1>{{ i18n "collections_title" }}</h1>
   {{- if .Description }}
   <div class="post-description">
     {{ .Description | markdownify }}
@@ -21,7 +21,7 @@
   </div>
   {{- end }}
   <footer class="entry-footer">
-    <span>{{ len .Pages }} articles</span>
+    <span>{{ i18n "collection_count" (len .Pages) }}</span>
   </footer>
   <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
 </article>

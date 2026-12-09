@@ -1,7 +1,12 @@
 baseURL = 'https://xuezhaojun.github.io/'
-languageCode = 'en-us'
+defaultContentLanguage = 'zh'
+defaultContentLanguageInSubdir = false
+languageCode = 'zh-cn'
+timeZone = 'Asia/Shanghai'
+hasCJKLanguage = true
 title = 'Zhao Xue'
 theme = 'PaperMod'
+
 [pagination]
   pagerSize = 10
 
@@ -10,15 +15,17 @@ enableRobotsTXT = true
 [params]
   env = "production"
   author = "Zhao Xue"
-  description = "Cloud Native Engineer | K8s Multi-Cluster | AI Agent Builder"
+  description = "云原生工程师，关注 Kubernetes 多集群和 AI Agent。"
   defaultTheme = "auto"
+  displayFullLangName = true
   ShowReadingTime = true
   ShowShareButtons = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowToc = true
-  TocOpen = false
+  TocOpen = true
+  mainSections = ["posts"]
 
   [params.homeInfoParams]
     Title = "Zhao Xue"
@@ -52,27 +59,73 @@ Focused on cloud-native architecture and AI agent engineering.
   tag = 'tags'
   collection = 'collections'
 
-[[menus.main]]
-  name = "Blog"
-  url = "/posts/"
-  weight = 1
+[languages]
+  [languages.zh]
+    languageName = "中文"
+    languageCode = "zh-cn"
+    weight = 1
+    title = "Zhao Xue"
 
-[[menus.main]]
-  name = "Collections"
-  url = "/collections/"
-  weight = 2
+    [languages.zh.params]
+      description = "云原生工程师，关注 Kubernetes 多集群和 AI Agent。"
 
-[[menus.main]]
-  name = "About"
-  url = "/about/"
-  weight = 3
+    [[languages.zh.menus.main]]
+      name = "博客"
+      url = "/posts/"
+      weight = 1
 
-[[menus.main]]
-  name = "Search"
-  url = "/search/"
-  weight = 4
+    [[languages.zh.menus.main]]
+      name = "合集"
+      url = "/collections/"
+      weight = 2
 
-[[menus.main]]
-  name = "Tags"
-  url = "/tags/"
-  weight = 5
+    [[languages.zh.menus.main]]
+      name = "关于"
+      url = "/"
+      weight = 3
+
+    [[languages.zh.menus.main]]
+      identifier = "search"
+      name = "搜索"
+      url = "/search/"
+      weight = 4
+
+    [[languages.zh.menus.main]]
+      name = "标签"
+      url = "/tags/"
+      weight = 5
+
+  [languages.en]
+    languageName = "English"
+    languageCode = "en-us"
+    weight = 2
+    title = "Zhao Xue"
+
+    [languages.en.params]
+      description = "Cloud Native Engineer | K8s Multi-Cluster | AI Agent Builder"
+
+    [[languages.en.menus.main]]
+      name = "Blog"
+      url = "/posts/"
+      weight = 1
+
+    [[languages.en.menus.main]]
+      name = "Collections"
+      url = "/collections/"
+      weight = 2
+
+    [[languages.en.menus.main]]
+      name = "About"
+      url = "/"
+      weight = 3
+
+    [[languages.en.menus.main]]
+      identifier = "search"
+      name = "Search"
+      url = "/search/"
+      weight = 4
+
+    [[languages.en.menus.main]]
+      name = "Tags"
+      url = "/tags/"
+      weight = 5

@@ -1,5 +1,6 @@
 ---
-title: "Search"
+title: "搜索"
 layout: "search"
-placeholder: "Search articles..."
+placeholder: "搜索文章..."
+hideMeta: true
 ---

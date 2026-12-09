@@ -27,7 +27,7 @@ No Makefile, no package.json, no other build tooling.
   - Meta: `translated` (the post is translated by the author)
 - All content uses **YAML frontmatter** (`---`), not TOML.
 - Required frontmatter: `title`, `date`, `draft`, `tags`, `summary`.
-- Site is bilingual (Chinese primary, English secondary).
+- Site is bilingual (Chinese primary, English secondary). Hugo languages: default `zh` (no URL prefix), English at `/en/`. A translation pair is `name.md` and `name.en.md`. Do not add a separate `*-en.md` post.
 
 ## Gotchas
 

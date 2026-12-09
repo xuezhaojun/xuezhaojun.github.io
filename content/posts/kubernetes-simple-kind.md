@@ -6,9 +6,6 @@ tags: ["k8s"]
 collections: ["Kubernetes Operators"]
 weight: 2
 summary: "为什么 Kubernetes 需要 Simple kind。"
-ShowToc: true
-TocOpen: true
-ShowReadingTime: true
 ---
 
 ## 一句话回答

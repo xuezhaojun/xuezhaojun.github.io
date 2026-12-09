@@ -1,11 +1,11 @@
 ---
-title: "薛昭"
-layout: "single"
-url: "/about-zh/"
 summary: "个人简介"
-ShowToc: false
+headline: "薛昭"
 draft: false
+ShowToc: false
 hideMeta: true
+aliases:
+  - /about-zh/
 ---
 
 ### 联系方式
@@ -32,11 +32,11 @@ hideMeta: true
 
 <div class="cert-cards">
 <a class="cert-card" href="/images/cka.jpg" target="_blank">
-<img src="/images/cka.jpg" alt="CKA Certificate">
+<img src="/images/cka-card.webp" alt="CKA Certificate" loading="lazy">
 <div class="cert-label">CKA</div>
 </a>
 <a class="cert-card" href="/images/psm2.png" target="_blank">
-<img src="/images/psm2.png" alt="PSM II Certificate">
+<img src="/images/psm2-card.webp" alt="PSM II Certificate" loading="lazy">
 <div class="cert-label">PSM II</div>
 </a>
 </div>

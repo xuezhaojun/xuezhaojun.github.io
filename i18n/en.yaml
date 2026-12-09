@@ -1,0 +1,19 @@
+- id: collection_prev
+  translation: "Previous"
+
+- id: collection_next
+  translation: "Next"
+
+- id: pinned
+  translation: "Pinned"
+
+- id: collections_title
+  translation: "Collections"
+
+- id: tags_title
+  translation: "Tags"
+
+- id: collection_count
+  translation:
+    one: "{{ .Count }} article"
+    other: "{{ .Count }} articles"

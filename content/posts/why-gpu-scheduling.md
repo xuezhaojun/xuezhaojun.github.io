@@ -6,9 +6,6 @@ tags: ["ai-infra"]
 collections: ["GPU Scheduling"]
 weight: 1
 summary: "用最基本的case讲明白K8S下的GPU多租户共享问题"
-ShowToc: true
-TocOpen: true
-ShowReadingTime: true
 ---
 
 本文以内存为例，从调度和运行时两个阶段来讲清楚 K8S 多租户隔离机制，然后看 GPU 显存为什么做不到同样的事，以及 MIG 和 HAMI 两种解决方案。

@@ -1,9 +1,9 @@
 ---
-title: "Zhao Xue"
-layout: "single"
-url: "/about/"
 summary: "About me"
+headline: "Zhao Xue"
+draft: false
 ShowToc: false
+hideMeta: true
 ---
 
 ### Contact
@@ -30,11 +30,11 @@ ShowToc: false
 
 <div class="cert-cards">
 <a class="cert-card" href="/images/cka.jpg" target="_blank">
-<img src="/images/cka.jpg" alt="CKA Certificate">
+<img src="/images/cka-card.webp" alt="CKA Certificate" loading="lazy">
 <div class="cert-label">CKA</div>
 </a>
 <a class="cert-card" href="/images/psm2.png" target="_blank">
-<img src="/images/psm2.png" alt="PSM II Certificate">
+<img src="/images/psm2-card.webp" alt="PSM II Certificate" loading="lazy">
 <div class="cert-label">PSM II</div>
 </a>
 </div>

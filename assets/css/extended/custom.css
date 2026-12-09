@@ -183,3 +183,8 @@ a.collection-nav-prev:hover .collection-nav-title,
 a.collection-nav-next:hover .collection-nav-title {
   color: var(--primary);
 }
+
+/* The homepage renders the about article. List pages use a gray canvas. */
+body.list:has(.home-about) {
+  background: var(--theme);
+}

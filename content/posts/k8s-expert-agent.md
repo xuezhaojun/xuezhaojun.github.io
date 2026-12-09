@@ -6,9 +6,6 @@ tags: ["k8s", "ai-agent"]
 collections: ["Kubernetes Operators"]
 weight: 1
 summary: "把 Kubernetes API Conventions 做成可执行的代码审查 Agent。"
-ShowToc: true
-TocOpen: true
-ShowReadingTime: true
 ---
 
 ## 这是什么

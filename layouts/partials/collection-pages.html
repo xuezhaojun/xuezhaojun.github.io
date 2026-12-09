@@ -1,0 +1,9 @@
+{{- /*
+  Collection order shared by the collection TOC and the chapter prev/next links.
+  Pinned posts come first, by weight. The rest follow, by weight.
+*/ -}}
+{{- $pinned := where .Pages "Params.pinned" true -}}
+{{- $pinned = $pinned.ByWeight -}}
+{{- $rest := where .Pages "Params.pinned" "!=" true -}}
+{{- $rest = $rest.ByWeight -}}
+{{- return union $pinned $rest -}}

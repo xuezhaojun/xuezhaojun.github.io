@@ -4,9 +4,6 @@ date: 2026-03-28
 draft: false
 tags: ["ai-agent"]
 summary: "共享一个 Skill 文件只需几秒，但让它在别人的机器上跑起来才是真正的挑战。根因指向依赖管理，我们用容器和实时 Agent 来解决。"
-ShowToc: true
-TocOpen: true
-ShowReadingTime: true
 ---
 
 过去几个月，我们团队一直在为复杂工作流构建Skill——Bug 分诊、PR 治理、Sprint 报告——并通过 Claude Code 的插件市场和内部渠道分享。目标很直接：让团队和组织能够复用同样的问题解决能力。
@@ -29,7 +26,7 @@ ShowReadingTime: true
 - **CLI 工具** — Skill调用的外部二进制文件（curl、jq、gh、oc、kubectl、helm、aws 等）。
 - **凭证** — API token、kubeconfig 文件、webhook URL、pull secret 及其关联权限。
 
-![Skill 的五类依赖](/images/dependency-management-cover.png)
+<img src="/images/dependency-management-cover.webp" alt="Skill 的五类依赖" width="1155" height="645" loading="lazy">
 
 ## 每个类别中的问题
 

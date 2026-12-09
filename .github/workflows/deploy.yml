@@ -26,14 +26,21 @@ jobs:
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+          set -euo pipefail
+          version="${HUGO_VERSION}"
+          deb="hugo_extended_${version}_linux-amd64.deb"
+          sums="hugo_${version}_checksums.txt"
+          base="https://github.com/gohugoio/hugo/releases/download/v${version}"
+          wget -q -O "${{ runner.temp }}/${deb}" "${base}/${deb}"
+          wget -q -O "${{ runner.temp }}/${sums}" "${base}/${sums}"
+          (cd "${{ runner.temp }}" && grep " ${deb}$" "${sums}" | sha256sum -c -)
+          sudo dpkg -i "${{ runner.temp }}/${deb}"
 
       - name: Checkout
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Setup Pages
         id: pages

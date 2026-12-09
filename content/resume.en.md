@@ -1,11 +1,12 @@
 ---
 title: "Red Hat Project Experience"
 layout: "single"
-url: "/resume-en/"
 summary: "Detailed Red Hat project experience"
 ShowToc: false
 draft: false
 hideMeta: true
+hiddenInRss: true
+searchHidden: true
 ---
 
 

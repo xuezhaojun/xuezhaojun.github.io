@@ -34,6 +34,23 @@
       {{- partial "edit_post.html" . -}}
       {{- partial "post_canonical.html" . -}}
     </div>
+    {{- else if .IsTranslated }}
+    <div class="post-meta">
+      <span>{{ i18n "translations" }}:</span>
+      <ul class="i18n_list">
+        {{- range .Translations }}
+        <li>
+          <a href="{{ .Permalink }}">
+            {{- if and site.Params.displayFullLangName .Language.LanguageName }}
+            {{- .Language.LanguageName -}}
+            {{- else }}
+            {{- .Lang | title -}}
+            {{- end -}}
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
     {{- end }}
   </header>
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
@@ -52,7 +69,7 @@
 
   {{/* Collection chapter navigation: only for posts that belong to a collection */}}
   {{- with index (.GetTerms "collections") 0 }}
-  {{- $pages := .Pages.ByWeight }}
+  {{- $pages := partial "collection-pages.html" . }}
   {{- $currentIndex := -1 }}
   {{- range $i, $p := $pages }}
     {{- if eq $p.Permalink $.Permalink }}
@@ -64,7 +81,7 @@
     {{- if gt $currentIndex 0 }}
     {{- $prev := index $pages (sub $currentIndex 1) }}
     <a class="collection-nav-prev" href="{{ $prev.Permalink }}">
-      <span class="collection-nav-label">&laquo; Previous</span>
+      <span class="collection-nav-label">&laquo; {{ i18n "collection_prev" }}</span>
       <span class="collection-nav-title">{{ $prev.Title }}</span>
     </a>
     {{- else }}
@@ -73,7 +90,7 @@
     {{- if lt (add $currentIndex 1) (len $pages) }}
     {{- $next := index $pages (add $currentIndex 1) }}
     <a class="collection-nav-next" href="{{ $next.Permalink }}">
-      <span class="collection-nav-label">Next &raquo;</span>
+      <span class="collection-nav-label">{{ i18n "collection_next" }} &raquo;</span>
       <span class="collection-nav-title">{{ $next.Title }}</span>
     </a>
     {{- else }}
